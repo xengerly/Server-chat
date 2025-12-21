@@ -41,7 +41,7 @@ public class EchoServer {
             //2.Соединение не будет разорвано(in.readLine() вернет null)
             while ((clientMessage = in.readLine()) != null){
                 System.out.println("Клиент сказал : " + clientMessage);
-
+                out.println("Эхо : " + clientMessage);
                 //Проверяем , не хочет ли клиент выйти
                 if ("exit".equalsIgnoreCase(clientMessage)){
                     System.out.println("Клиент запросил выход");
