@@ -10,7 +10,8 @@ public class EchoServer {
         // Определяем порт, который будет слушать сервер
         int port = 12345;
 
-        try (ServerSocket serverSocket = new ServerSocket(port)) {
+        try {
+            ServerSocket serverSocket = new ServerSocket(port);
             //Шаг 1: Создаем ServerSocket
             System.out.println("Сервер 2.0 запущен на порту " + port);
             System.out.println("Ожидаем подключеие клиента...");
@@ -39,21 +40,22 @@ public class EchoServer {
             //Цикл while будет вылопняться до тех пор , пока :
             //1.Клиент не отправит "exit"
             //2.Соединение не будет разорвано(in.readLine() вернет null)
-            while ((clientMessage = in.readLine()) != null){
+            while ((clientMessage = in.readLine()) != null) {
                 System.out.println("Клиент сказал : " + clientMessage);
-                out.println("Эхо : " + clientMessage);
+                System.out.println("Отправлено эхо : " + clientMessage);
+                out.println("Эхо: " + clientMessage);
                 //Проверяем , не хочет ли клиент выйти
-                if ("exit".equalsIgnoreCase(clientMessage)){
+                if ("exit".equalsIgnoreCase(clientMessage)) {
                     System.out.println("Клиент запросил выход");
                     out.println("До свидания ! Соединение будет закрыто.");
                     break;
                 }
-
             }
             // Если не "exit" , отправляет эхо-ответ
             //Отправляем обратно ту же строку(эхо)
-            out.println("Эхо : " + clientMessage);
-            System.out.println("Отправленто эхо: " + clientMessage);
+
+
+
 
             //Шаг 5: Закрывает соединения ()
             System.out.println("Закрываем соединение...");
